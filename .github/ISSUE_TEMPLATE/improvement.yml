@@ -1,0 +1,61 @@
+name: Пропозиція покращення
+description: Запропонувати зміну скіла, опису інструмента, OAuth-правил, тестів або серверної поведінки конектора.
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Для змін серверної логіки (обробники інструментів, БД, маршрути) опишіть бажаний контракт: мейнтейнери перенесуть зміну в основний репозиторій сайту.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Що змінити
+      options:
+        - Скіл або сценарій роботи
+        - Manifest, описи, переклади
+        - Каталог інструментів (описи, схеми, ролі, анотації)
+        - Серверна поведінка або новий інструмент
+        - OAuth-правила / лімітер
+        - Тести, CI, пакування, документація
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Проблема
+      description: Що зараз не працює або чого бракує? Наведіть реальний сценарій.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Пропозиція
+      description: Яку поведінку або текст пропонуєте? За можливості додайте приклад діалогу чи JSON.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативи й ризики
+      description: Чи розглядали інші варіанти? Чи може пропозиція зачепити безпеку, ролі, приватність?
+  - type: dropdown
+    id: pr
+    attributes:
+      label: Чи готові підготувати PR?
+      options:
+        - "Так, від людей"
+        - "Так, від AI-агента"
+        - "Так, з підтримкою мейнтейнера"
+        - "Ні, лише пропозиція"
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Підтвердження
+      options:
+        - label: У пропозиції немає секретів, персональних даних чи реальних облікових даних.
+          required: true
+        - label: Це не публічне повідомлення про вразливість (для цього є SECURITY.md).
+          required: true

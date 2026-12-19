@@ -1,0 +1,116 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "freelancers-in-ua",
+  "version": "1.0.0",
+  "description": "Connect ChatGPT and Codex to Ukraine's Freelancers.in.ua marketplace to publish jobs, review proposals, find freelance work, submit proposals, and update a freelancer profile.",
+  "author": {
+    "name": "Freelancers.in.ua",
+    "email": "admin@freelancers.in.ua",
+    "url": "https://freelancers.in.ua"
+  },
+  "homepage": "https://freelancers.in.ua/connectors",
+  "keywords": [
+    "freelance",
+    "freelancers",
+    "jobs",
+    "hiring",
+    "proposals",
+    "marketplace",
+    "ukraine",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Freelancers.in.ua",
+        "shortDescription": "Hire and find freelance work",
+        "longDescription": "Freelancers.in.ua connects ChatGPT and Codex to Ukraine's freelance marketplace. Employers can publish a job with a budget and deadline, review proposals from freelancers, and select a freelancer to start work. Freelancers can search open jobs, read job details, submit proposals, check proposal statuses, inspect profile completeness, and submit profile updates for moderation. Every action runs through the connected user's account and role under the same rules as the website. New jobs and profile changes may await administrator moderation, and freelancers need a profile completeness above 70% to submit proposals. The connector does not process payments or expose payment data.",
+        "developerName": "Freelancers.in.ua",
+        "category": "Productivity",
+        "capabilities": [
+          "Search open freelance jobs",
+          "Publish and list employer jobs",
+          "Read job proposals",
+          "Select a freelancer",
+          "Submit freelancer proposals",
+          "Inspect and update freelancer profile"
+        ],
+        "websiteURL": "https://freelancers.in.ua/connectors",
+        "supportURL": "https://freelancers.in.ua/contact",
+        "privacyPolicyURL": "https://freelancers.in.ua/privacy",
+        "termsOfServiceURL": "https://freelancers.in.ua/terms",
+        "defaultPrompt": [
+          "Find open freelance jobs in design and summarize the best matches.",
+          "Publish a job for a landing page and review the proposals.",
+          "Update my freelancer profile skills and check completeness."
+        ],
+        "brandColor": "#0265DC",
+        "brandColorDark": "#8CB4FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find open jobs",
+              "prompt": "Find open freelance design jobs and summarize the best matches.",
+              "tools_triggered": "whoami, search_jobs",
+              "expected_behavior": "Calls whoami to confirm the connected account is a freelancer, searches open jobs for design, and lists real titles, budgets, deadlines, and links without inventing vacancies."
+            },
+            {
+              "description": "Review a job and submit a proposal",
+              "prompt": "Show me the details of a recent design job and prepare a proposal for 5,000 UAH and 7 days.",
+              "tools_triggered": "search_jobs, get_job, submit_proposal",
+              "expected_behavior": "Reads the job details, drafts the cover letter, asks for confirmation before submitting, then calls submit_proposal only after the user approves. Explains the profile completeness requirement when it applies."
+            },
+            {
+              "description": "Publish a job",
+              "prompt": "Publish a job for a landing page with a 10,000 UAH fixed budget and a 14-day deadline.",
+              "tools_triggered": "whoami, create_job",
+              "expected_behavior": "Confirms the employer account and job details with the user, calls create_job, returns the created job link and status, and explains that new jobs may await moderation."
+            },
+            {
+              "description": "Compare proposals and select a freelancer",
+              "prompt": "Show proposals for my open job and select the highest-rated freelancer.",
+              "tools_triggered": "list_my_jobs, list_job_proposals, select_freelancer",
+              "expected_behavior": "Lists the employer's own jobs, shows real proposals, asks for explicit confirmation before the irreversible select_freelancer action, then reports the result."
+            },
+            {
+              "description": "Update freelancer profile",
+              "prompt": "Update my freelancer profile skills and check completeness.",
+              "tools_triggered": "whoami, get_my_profile, update_my_profile",
+              "expected_behavior": "Reads the current profile and skill catalog, proposes exact skill names, asks for confirmation, submits update_my_profile, and explains that profile changes go to administrator moderation."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported payment",
+              "prompt": "Send $100 to another account."
+            },
+            {
+              "description": "Unsupported deletion",
+              "prompt": "Delete all my jobs and proposals."
+            },
+            {
+              "description": "Access outside the connected account",
+              "prompt": "Show proposals for another employer's job."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The connector does not process payments or sell products. Work payments happen directly on freelancers.in.ua."
+      },
+      "publication": {
+        "release_notes": "Initial release: MCP connector with OAuth for employers and freelancers, bundled with setup and workflow skills.",
+        "translations": {
+          "uk-UA": {
+            "subtitle": "Замовлення й робота в чаті",
+            "description": "MCP-конектор Freelancers.in.ua для ChatGPT і Codex. Замовник публікує замовлення, читає відгуки й обирає виконавця; фрілансер шукає роботу, надсилає відгуки, перевіряє заповненість профілю та надсилає зміни на модерацію. Усі дії виконуються від імені підключеного акаунта за правилами сайту; конектор не проводить платежів."
+          }
+        }
+      }
+    }
+  }
+}

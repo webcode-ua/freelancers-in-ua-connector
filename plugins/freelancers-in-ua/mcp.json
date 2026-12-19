@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "freelancers-in-ua": {
+      "type": "streamable-http",
+      "url": "https://freelancers.in.ua/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://freelancers.in.ua/oauth/authorize",
+            "tokenUrl": "https://freelancers.in.ua/api/oauth/token",
+            "registrationUrl": "https://freelancers.in.ua/api/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": [
+              "mcp"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

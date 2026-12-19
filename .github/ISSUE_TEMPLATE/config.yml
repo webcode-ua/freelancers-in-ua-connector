@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Документація конектора
+    url: https://freelancers.in.ua/docs/connectors
+    about: Встановлення та підключення в ChatGPT, Codex і Claude.
+  - name: Повідомити про вразливість
+    url: https://github.com/webcode-ua/freelancers-in-ua-connector/security/advisories/new
+    about: Приватне повідомлення про вразливість. Не створюйте публічних issue.

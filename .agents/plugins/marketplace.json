@@ -1,0 +1,20 @@
+{
+  "name": "freelancers-in-ua-local",
+  "interface": {
+    "displayName": "Freelancers.in.ua Local"
+  },
+  "plugins": [
+    {
+      "name": "freelancers-in-ua",
+      "source": {
+        "source": "local",
+        "path": "./plugins/freelancers-in-ua"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

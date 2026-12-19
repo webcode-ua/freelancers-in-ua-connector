@@ -1,0 +1,69 @@
+name: Баг
+description: Повідомити про помилку в плагіні, скілах, каталозі інструментів або OAuth-правилах.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Не додавайте паролі, токени, `.env`, персональні дані користувачів чи подробиці вразливостей. Для вразливостей — [SECURITY.md](https://github.com/webcode-ua/freelancers-in-ua-connector/blob/main/SECURITY.md).
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Що сталося
+      description: Опишіть фактичну поведінку й текст помилки.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Очікувана поведінка
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Кроки відтворення
+      placeholder: |
+        1. Підключити акаунт ролі ...
+        2. Попросити агента ...
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Клієнт
+      options:
+        - ChatGPT
+        - Codex CLI / IDE
+        - Claude
+        - Інший MCP-клієнт
+        - Не стосується клієнта
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Частина
+      options:
+        - Плагін / скіли
+        - Каталог інструментів
+        - OAuth-правила / лімітер
+        - Пакування / тести / документація
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Версія плагіна або коміт
+      placeholder: "1.0.0 / <sha>"
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: Підтвердження
+      options:
+        - label: Я перевірив(ла), що серед вкладень немає секретів, токенів і персональних даних.
+          required: true
+        - label: Я знайшов(ла) схожі issue перед створенням цього.
+          required: true
