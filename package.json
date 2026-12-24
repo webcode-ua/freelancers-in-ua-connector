@@ -9,11 +9,12 @@
     "node": ">=22.6"
   },
   "scripts": {
-    "test": "npm run test:oauth && npm run test:connector && npm run test:rate-limit && npm run test:plugin",
+    "test": "npm run test:oauth && npm run test:connector && npm run test:rate-limit && npm run test:plugin && npm run test:talent",
     "test:oauth": "node --experimental-strip-types scripts/test-mcp-oauth.mjs",
     "test:connector": "node --experimental-strip-types scripts/test-mcp-connector.mjs",
     "test:rate-limit": "node --experimental-strip-types scripts/test-rate-limit.mjs",
     "test:plugin": "node --experimental-strip-types scripts/test-plugin.mjs",
+    "test:talent": "node scripts/test-talent-plugin.mjs",
     "package:plugin": "node scripts/package-codex-plugin.mjs"
   },
   "keywords": [

@@ -1,0 +1,17 @@
+{
+  "name": "freelancers-in-ua",
+  "owner": {
+    "name": "Freelancers.in.ua",
+    "email": "admin@freelancers.in.ua"
+  },
+  "metadata": {
+    "description": "Plugins for finding freelancers in Ukraine"
+  },
+  "plugins": [
+    {
+      "name": "ukraine-freelance-talent",
+      "source": "plugins/ukraine-freelance-talent",
+      "description": "Search public freelancer profiles in Ukraine and check typical hourly rates. Free, read-only, no account."
+    }
+  ]
+}

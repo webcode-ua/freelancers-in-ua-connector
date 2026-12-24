@@ -1,0 +1,22 @@
+{
+  "name": "ukraine-freelance-talent",
+  "displayName": "Ukraine Freelance Talent",
+  "version": "1.0.0",
+  "description": "Search public profiles of freelancers in Ukraine by task or skill, and check the typical hourly rate for a skill. Free, read-only, no account.",
+  "author": {
+    "name": "Freelancers.in.ua",
+    "email": "admin@freelancers.in.ua"
+  },
+  "publisher": "Freelancers.in.ua",
+  "homepage": "https://freelancers.in.ua/docs/talent",
+  "repository": "https://github.com/webcode-ua/freelancers-in-ua-connector",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": ["freelancers", "ukraine", "hiring", "hourly-rates", "talent-search", "mcp"],
+  "category": "Productivity",
+  "mcpServers": {
+    "ukraine-freelance-talent": {
+      "url": "https://freelancers.in.ua/api/agents/talent/mcp"
+    }
+  }
+}

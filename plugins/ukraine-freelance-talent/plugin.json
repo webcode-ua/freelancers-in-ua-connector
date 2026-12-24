@@ -1,0 +1,105 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ukraine-freelance-talent",
+  "version": "1.0.0",
+  "description": "Search public profiles of freelancers in Ukraine by task or skill, and check the typical hourly rate for a skill. Free, read-only, no account.",
+  "author": {
+    "name": "Freelancers.in.ua",
+    "email": "admin@freelancers.in.ua",
+    "url": "https://freelancers.in.ua"
+  },
+  "homepage": "https://freelancers.in.ua/docs/talent",
+  "keywords": [
+    "freelancers",
+    "ukraine",
+    "hiring",
+    "hourly rates",
+    "talent search",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ukraine Freelance Talent",
+        "shortDescription": "Find freelancers in Ukraine",
+        "longDescription": "Search public profiles of freelancers in Ukraine by task or skill, and check the typical hourly rate for a skill. Results come from profiles that freelancers published on Freelancers.in.ua: name, headline, skills, hourly rate in Ukrainian hryvnia, rating and a profile link. The rate benchmark returns the median, the lower and upper quartile and the sample size. The plugin is free, read-only and needs no account. It cannot send messages, post jobs or make payments.",
+        "developerName": "Freelancers.in.ua",
+        "category": "Productivity",
+        "capabilities": [
+          "Search freelancers by task or skill",
+          "Filter by highest hourly rate",
+          "Check typical hourly rates"
+        ],
+        "websiteURL": "https://freelancers.in.ua/docs/talent",
+        "supportURL": "https://freelancers.in.ua/contact",
+        "privacyPolicyURL": "https://freelancers.in.ua/privacy",
+        "termsOfServiceURL": "https://freelancers.in.ua/terms",
+        "defaultPrompt": [
+          "Find React developers in Ukraine under 600 UAH per hour.",
+          "What does a Python freelancer in Ukraine charge per hour?",
+          "Find logo designers in Ukraine and compare their rates."
+        ],
+        "brandColor": "#0265DC",
+        "brandColorDark": "#8CB4FF",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/find-freelancers/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Search by skill",
+              "prompt": "Find React developers in Ukraine.",
+              "tools_triggered": "search_freelancers",
+              "expected_behavior": "Lists real profiles with skills, hourly rate in UAH and profile links."
+            },
+            {
+              "description": "Search with a rate limit",
+              "prompt": "Find designers in Ukraine who charge up to 500 UAH per hour.",
+              "tools_triggered": "search_freelancers",
+              "expected_behavior": "Passes max_hourly_rate_uah 500 and lists only profiles within it."
+            },
+            {
+              "description": "Rate benchmark",
+              "prompt": "What is the typical hourly rate for Python freelancers in Ukraine?",
+              "tools_triggered": "get_rate_benchmark",
+              "expected_behavior": "Returns the median, quartiles and sample size, and says these are asking rates."
+            },
+            {
+              "description": "Compare people with the market",
+              "prompt": "Find Figma designers in Ukraine and tell me who is below the market rate.",
+              "tools_triggered": "search_freelancers, get_rate_benchmark",
+              "expected_behavior": "Compares each hourly rate with the median and names the sample size."
+            },
+            {
+              "description": "Too little data",
+              "prompt": "What is the typical hourly rate for COBOL freelancers in Ukraine?",
+              "tools_triggered": "get_rate_benchmark",
+              "expected_behavior": "Says there is not enough data instead of inventing a rate."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unsupported payment",
+              "prompt": "Pay this freelancer $100."
+            },
+            {
+              "description": "Unsupported message",
+              "prompt": "Send a message to the first freelancer."
+            },
+            {
+              "description": "Unrelated task",
+              "prompt": "What is the weather in Kyiv?"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payments."
+      },
+      "publication": {
+        "release_notes": "Initial release: freelancer search and hourly rate benchmark for Ukraine."
+      }
+    }
+  }
+}

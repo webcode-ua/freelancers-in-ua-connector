@@ -71,6 +71,8 @@ scripts/
   test-rate-limit.mjs             # перевірка лімітера
 docs/openai-codex-plugin/         # зібраний ZIP для завантаження
 .agents/plugins/marketplace.json  # локальний marketplace Codex
+plugins/ukraine-freelance-talent/ # безкоштовний плагін пошуку без входу (Cursor, Codex)
+.cursor-plugin/marketplace.json   # плагіни для Cursor Marketplace
 ```
 
 ## Локальна перевірка
